@@ -22,6 +22,9 @@ echo'
 <script src="js/vypocty.js?'.verzija('js/vypocty.js').'"></script>
 <script src="js/sklepi.js?'.verzija('js/sklepi.js').'"></script>
 <script src="js/premedikacijaOtroska.js?'.verzija('js/premedikacijaOtroska.js').'"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="js/pdf.js?'.verzija('js/pdf.js').'"></script>
 <link rel="stylesheet" type="text/css" href="css/novPolnjenje.css?'.verzija('css/novPolnjenje.css').'">
 <link rel="stylesheet" type="text/css" href="css/premedikacijaTisk.css?'.verzija('css/premedikacijaTisk.css').'">
 <link rel="stylesheet" type="text/css" href="css/premedikacijaPrenos.css?'.verzija('css/premedikacijaPrenos.css').'">

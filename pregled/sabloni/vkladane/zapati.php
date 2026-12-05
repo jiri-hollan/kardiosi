@@ -26,7 +26,8 @@ echo '
 </div>
      <span class="navSpan" id="nazaj" onmouseover="administraceFunction()" onclick="nazajFunction()">nazaj</span>
      <span class="navSpan" id="predogled" onmouseover="administraceFunction()"  onclick="return reportFunction('p')">predogled</span>
-     <span class="navSpan" id="natisni" onclick="return reportFunction('t')">natisni</span>   
+     <span class="navSpan" id="natisni" onclick="return reportFunction('t')">natisni</span>
+     <span class="navSpan" id="narediPdf" style="display:none" onclick="return reportFunction('f')">naredi PDF</span>   
 	 <span class="navSpan" id="prenos" onclick="return prenosFunction('pr')">prenos</span>
      <span class="navSpan" id="pomoc" onclick="pomocFunction()">pomoč</span>
 	 <!--<span class='knof' id="prijavi" onclick='schovej("id02")' style='width:auto;'>Prijava</span>-->
