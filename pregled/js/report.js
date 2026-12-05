@@ -40,6 +40,7 @@ otroskaVklopFunction();
      document.getElementById("predogled").style.display = "block";
      document.getElementById("novB").style.display = "block";
      document.getElementById("natisni").style.display = "none";
+     document.getElementById("narediPdf").style.display = "none";
      document.getElementById("pomoc").style.display = "block";
 	 document.getElementById("najdiZapis").style.display = "none";	 
      //document.getElementById("submitFrm").style.display = "none";
@@ -304,6 +305,9 @@ switch (a) {
     natisniFunction();
     novBolnikFunction(0);	
     break;
+  case "f": //naredi PDF, nato vprašaj za shranjevanje v bazo
+    narediPdfFunction();
+    break;
   case "s": //naloži v bazo
     danesFunction();
     novBolnikFunction(0);
@@ -412,6 +416,7 @@ function vpisFunction() {
 	 document.getElementById("predogled").style.display = "none";
      document.getElementById("novB").style.display = "block"; ;
      document.getElementById("natisni").style.display = "none";		 
+     document.getElementById("narediPdf").style.display = "none";
      document.getElementById("pomoc").style.display = "none";
      document.getElementById("prenos").style.display = "none";
      document.getElementById("najdiZapis").style.display = "block";	 
@@ -448,6 +453,7 @@ function nazajFunction() {
     document.getElementById("cetrta").style.display = "none"; 	
     document.getElementById("nazaj").style.display = "none";
     document.getElementById("natisni").style.display = "none"; 	
+    document.getElementById("narediPdf").style.display = "none";
     document.getElementById("predogled").style.display = "block";
 	document.getElementById("najdiZapis").style.display = "none";	
 	//document.getElementById("submitFrm").style.display = "none";
@@ -470,6 +476,7 @@ function ogledFunction() {
   document.getElementById("cetrta").style.display = "none"; 
   document.getElementById("predogled").style.display = "none";
   document.getElementById("natisni").style.display = "block"; 
+  document.getElementById("narediPdf").style.display = "block";
   document.getElementById("nazaj").style.display = "block";
   document.getElementById("prenos").style.display = "block";
   document.getElementById("najdiZapis").style.display = "none";   
