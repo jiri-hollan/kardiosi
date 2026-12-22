@@ -59,7 +59,31 @@ if (isset($_REQUEST["pogoj"])){
 }//od if
 //_________________________________
  
- 	class Test_input {
+ 	// edine dovoljene vrednosti polj v uporabnikiTbl (enak seznam je v js/manipulacePogoj.js)
+	// vrne prazno polje (array), če stolpec nima omejenih vrednosti
+	function dovoljeneVrednosti($tabulka, $stolpec) {
+		if ($tabulka != 'uporabnikiTbl') { return array(); }
+		switch (strtolower($stolpec)) {
+		case 'upstatus':
+			return array('0' => '0 izključen', '0.5' => '0,5 dostop do razpisa', '1' => '1 pridruženi', '2' => '2 član', '3' => '3 vodstvo', '4' => '4 admin');
+		case 'pristop':
+			return array('0' => '0 ni na seznamu pregledovalcev', '1' => '1 na seznamu', '2' => '2 vlaganje v bazo', '3' => '3 pogled v bazo');
+		case 'gdpr':
+			return array('0' => '0 prevzame nastavitev programa', '1' => '1 baza vedno dostopna', '2' => '2 baza nedostopna');
+		}
+		return array();
+	}
+	// vrne dovoljeno vrednost kot niz (0,5 / 0.50 -> "0.5", 1.0 -> "1") ali NULL, če vrednost ni dovoljena
+	function preveriVrednost($vrednost, $dovoljene) {
+		$vrednost = str_replace(',', '.', trim((string)$vrednost));
+		if (!is_numeric($vrednost)) { return NULL; }
+		foreach ($dovoljene as $dovoljena => $opis) {
+			if ((float)$vrednost === (float)$dovoljena) { return (string)$dovoljena; }
+		}
+		return NULL;
+	}
+
+	class Test_input {
 	public $test;	
   function __construct($test) {
 	//parent::__construct($test);
@@ -125,9 +149,14 @@ foreach ($this->zaUrejat as $key) {
 	if ($this->tabulka == 'uporabnikiTbl' && $key == 'geslo' && !jeZgoscenoGeslo($_REQUEST[$key])) {
 		$value = zgostiGeslo($_REQUEST[$key]);
 	}
-	// upstatus je lahko decimalen (0,5): baza pričakuje piko
-	if ($this->tabulka == 'uporabnikiTbl' && $key == 'upstatus') {
-		$value = str_replace(',', '.', trim((string)$value));
+	// upstatus, pristop in gdpr: samo dovoljene vrednosti (0,5 se zapiše s piko, kot pričakuje baza)
+	$dovoljene = dovoljeneVrednosti($this->tabulka, $key);
+	if (count($dovoljene) > 0) {
+		$value = preveriVrednost($value, $dovoljene);
+		if ($value === NULL) {
+			echo "<b>Ni shranjeno:</b> $key je lahko samo: " . implode('; ', $dovoljene) . ".";
+			return;
+		}
 	}
     $data =array_push_assoc($data, $key, $value);
 }	
@@ -214,9 +243,14 @@ foreach ($this->zaUrejat as $key) {
 	if ($this->tabulka == 'uporabnikiTbl' && $key == 'geslo' && !jeZgoscenoGeslo($_REQUEST[$key])) {
 		$value = zgostiGeslo($_REQUEST[$key]);
 	}
-	// upstatus je lahko decimalen (0,5): baza pričakuje piko
-	if ($this->tabulka == 'uporabnikiTbl' && $key == 'upstatus') {
-		$value = str_replace(',', '.', trim((string)$value));
+	// upstatus, pristop in gdpr: samo dovoljene vrednosti (0,5 se zapiše s piko, kot pričakuje baza)
+	$dovoljene = dovoljeneVrednosti($this->tabulka, $key);
+	if (count($dovoljene) > 0) {
+		$value = preveriVrednost($value, $dovoljene);
+		if ($value === NULL) {
+			echo "<b>Ni shranjeno:</b> $key je lahko samo: " . implode('; ', $dovoljene) . ".";
+			return;
+		}
 	}
     $data =array_push_assoc($data, $key, $value);
 }
@@ -296,6 +330,18 @@ foreach ($this->zaUrejat as $key) {
 // echo "$key: $value\n";
  if($key=="id"){
 	   echo " $key: <input name=$key value=$value readonly\n></input>";	
+}	else if (count($dovoljene = dovoljeneVrednosti($this->tabulka, $key)) > 0) {
+	   // upstatus, pristop in gdpr se izberejo s seznama; če je v bazi nedovoljena vrednost, je treba izbrati novo
+	   $trenutni = preveriVrednost($value, $dovoljene);
+	   echo " $key: <select id='$key' name='$key' required>";
+	   if ($trenutni === NULL) {
+		   echo "<option value='' selected>izberi (zdaj: ".htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8').")</option>";
+	   }
+	   foreach ($dovoljene as $dovoljena => $opis) {
+		   $izbran = ((string)$dovoljena === $trenutni) ? ' selected' : '';
+		   echo "<option value='$dovoljena'$izbran>$opis</option>";
+	   }
+	   echo "</select><br>";
 }	else{ 
 	   echo " $key: <input id=$key name=$key value='".$value."'></input><br>";
 	   }

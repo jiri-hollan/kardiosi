@@ -2,6 +2,12 @@ let tabulka_global;
 //alert('definicija tabulke:  '+tabulka_global);
 let zaUrejat = [];
 let pogojJs = {}; // izbrani pogoji (npr. bolnisnica, priimek); prazni se ne pošljejo
+// edine dovoljene vrednosti polj uporabnika (enak seznam je v manipulacePogojUniverzal.php)
+const dovoljeneVrednosti = {
+	upstatus: [["0", "0 izključen"], ["0.5", "0,5 dostop do razpisa"], ["1", "1 pridruženi"], ["2", "2 član"], ["3", "3 vodstvo"], ["4", "4 admin"]],
+	pristop: [["0", "0 ni na seznamu pregledovalcev"], ["1", "1 na seznamu"], ["2", "2 vlaganje v bazo"], ["3", "3 pogled v bazo"]],
+	gdpr: [["0", "0 prevzame nastavitev programa"], ["1", "1 baza vedno dostopna"], ["2", "2 baza nedostopna"]]
+};
 function izborFunction(akce, tabulka,bolList) {
 //console.log(tabulka);
 	tabulka_global=tabulka; 
@@ -100,6 +106,15 @@ function izborFunction(akce, tabulka,bolList) {
 
     case "vloz":
 		for (i = 0; i < zaUrejat.length; i++) {
+			// upstatus, pristop in gdpr uporabnika: samo dovoljene vrednosti s seznama
+			if (tabulka == "uporabnikiTbl" && dovoljeneVrednosti[zaUrejat[i]]) {
+				vnosi += '<select id="'+zaUrejat[i]+'Id" name="'+zaUrejat[i]+'" required><option value="">'+zaUrejat[i]+'</option>';
+				for (const [vrednost, opis] of dovoljeneVrednosti[zaUrejat[i]]) {
+					vnosi += '<option value="'+vrednost+'">'+opis+'</option>';
+				}
+				vnosi += '</select>';
+				continue;
+			}
 			vnosi += '<input type=\"text\" id=\"'+zaUrejat[i]+'Id\"  name=\"'+zaUrejat[i]+'\" value=\"\" placeholder=\"'+zaUrejat[i]+'\" required>' ;		
 			}
 		document.getElementById("demo").innerHTML = vnosi;			
