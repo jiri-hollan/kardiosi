@@ -11,7 +11,7 @@ zahtevajPrijavo(3);
  */
  
 const MAX_SIZE = 500000; // največja dovoljena velikost v bajtih (500 KB)
-const TARGET_DIR = __DIR__ . '/../../razpis/mespdf';
+const TARGET_DIR = __DIR__ . '/../../kardio/razpis/mespdf';
 const ALLOWED_FILES = [
     'januar.pdf', 'februar.pdf', 'marec.pdf', 'april.pdf', 'maj.pdf', 'junij.pdf',
     'julij.pdf', 'avgust.pdf', 'september.pdf', 'oktober.pdf', 'november.pdf', 'december.pdf',

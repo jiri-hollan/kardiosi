@@ -75,6 +75,11 @@ $p = $_GET['p'];
 		$prijava="";
 		break;	
 		
+		case "pomoc":
+		// navodila glede na status prijavljenega uporabnika; meni in zgornja vrstica ostaneta
+		$s = "pomoc.php";
+		break;
+		
 	    case "biznis":
 		echo '<script>window.location="../biznis/biznis.php";</script>';
 		break;

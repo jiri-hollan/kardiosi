@@ -26,6 +26,8 @@ $GLOBALS['testJSON'] = $iskaniPregled;
   stringJson=JSON.stringify(<?php echo $GLOBALS['testJSON']; ?>);
   console.log('test1');
 //alert(stringJson);
+// najdeni pregled ne sme podedovati id prej shranjenega bolnika (sicer bi "shrani" prepisal njegov zapis)
+  sessionStorage.removeItem("bolnikId");
   sessionStorage.setItem("testJSON", stringJson); 
 //alert(sessionStorage.getItem("testJSON"));  
   window.location.href = "bolnik.php";   
