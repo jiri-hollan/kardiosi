@@ -4,7 +4,14 @@ require_once '../skupne/database.php';
 
 if(isset($_GET['ucinkovina'])&&isset($_GET['teza'])&&isset($_GET['sprememba'])){
 	$ucinkovina=$_GET['ucinkovina'];
-	$teza=$_GET['teza']*$_GET['sprememba'];
+	// teža je lahko vpisana z vejico ali piko (12,5 ali 12.5)
+	$vpisanaTeza=str_replace(',', '.', trim((string)$_GET['teza']));
+	$sprememba=str_replace(',', '.', trim((string)$_GET['sprememba']));
+	if(!is_numeric($vpisanaTeza)||$vpisanaTeza<=0||!is_numeric($sprememba)||$sprememba<=0){
+		echo json_encode(["error" => "teža ni pravilno vpisana"]);
+		exit();
+	}
+	$teza=$vpisanaTeza*$sprememba;
 	$poradi='teza';
 	/*	echo 'Teža= '.$teza;
 		echo'<br>';S

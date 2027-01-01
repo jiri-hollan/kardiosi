@@ -165,7 +165,7 @@ array('naslov' => 'Za vse uporabnike', 'teme' => array(
 <ol>
 <li>Kliknite <b>PREGLED</b> in nato <b>PREGLED BOLNIKA</b>.</li>
 <li>Izberite bolnišnico in zdravnika ter kliknite <b>Naprej</b>.</li>
-<li>Pred vsakim novim bolnikom kliknite <b>Nov bolnik</b>.</li>
+<li>Pred vsakim novim bolnikom kliknite <b>Nov bolnik</b>, da v obrazcu ne ostanejo podatki prejšnjega.</li>
 <li>Vpišite ime, priimek, datum rojstva in matično številko ter kliknite <b>Naprej</b>.</li>
 <li>Izpolnite obvezna polja: oddelek, operativna diagnoza, načrtovana operacija, teža, višina, opiati, izvidi in opombe ter sklep.</li>
 <li>Višino vpišite v metrih, na primer 1,75. BMI in starost se izračunata sama.</li>
@@ -193,10 +193,10 @@ array('naslov' => 'Za vse uporabnike', 'teme' => array(
 <p><b>Pripomoček je namenjen zdravstvenemu osebju. Izračunani odmerek pred uporabo vedno preverite.</b></p>
 <ol>
 <li>V razdelku <b>KUHARICA</b> kliknite <b>otroška premedikacija</b>.</li>
-<li>Najprej vpišite otrokovo težo v kilogramih. Polje ima vnaprej vpisano vrednost 2 kg, zato jo vedno zamenjajte.</li>
+<li>Najprej vpišite otrokovo težo v kilogramih. Polje ima vnaprej vpisano vrednost 2 kg, zato jo vedno zamenjajte. Decimalke lahko pišete z vejico ali piko, na primer 12,5.</li>
 <li>Izberite midazolam, dexmedetomidin ali ketamin. Izpišejo se odmerek, količina v ml in navodila.</li>
 <li>Drsnik <b>Sprememba doze</b> pustite na 1 za običajni odmerek. Vrednost 0,5 odmerek prepolovi, 2 ga podvoji.</li>
-<li>Po vsaki spremembi preverite, ali se je izpis osvežil.</li>
+<li>Po vsaki spremembi preverite, ali se je izpis osvežil. Ob sporočilu <b>za to težo ni navodil</b> ali <b>teža ni pravilno vpisana</b> na zaslonu ostane prejšnji izpis, ki ga ne uporabite.</li>
 </ol>'),
 )),
 );

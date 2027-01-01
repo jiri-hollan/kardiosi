@@ -21,7 +21,7 @@ if ($_SERVER['REQUEST_METHOD']== 'POST') {
 //var_dump($doBaze);
 switch ($doBaze) {
   case 'vloz':
-  if ($_POST['bolnikId']=="") {
+  if (!jeZapisIstegaBolnika($_POST['bolnikId'] ?? "")) {
 	$novaVnosVrstice = new PrviVpis;
 	} else {
 	$novaVnosVrstice = new SpremeniVpis;
@@ -46,7 +46,7 @@ switch ($doBaze) {
   case 'aktualizuj':
     break;
   case '':
-    if ($_POST['bolnikId']=="") {
+    if (!jeZapisIstegaBolnika($_POST['bolnikId'] ?? "")) {
 	$novaVnosVrstice = new PrviVpis;
 	} else {
 	$novaVnosVrstice = new SpremeniVpis;
@@ -63,6 +63,33 @@ else{
 	  echo 'window.location.href = "bolnik\.php";';
 	  echo '</script>';	
 	//header('Location: bolnik.php');
+}
+
+/* Ali zapis bolnikId v bazi pripada bolniku iz obrazca. Če ne, se shrani nov zapis,
+   da se ne prepiše pregled drugega bolnika (npr. če pred novim bolnikom ni bil kliknjen "Nov bolnik").
+   Isti bolnik: enaki bolnišnica in matična številka ter enako ime in priimek ali datum rojstva. */
+function jeZapisIstegaBolnika($bolnikId) {
+	if (!ctype_digit((string)$bolnikId)) {
+		return false;
+	}
+	$baza = new Database();
+	$zapis = $baza->vyber('bolnikTbl', array('ustanova', 'stevMaticna', 'ime', 'priimek', 'datRojstva'), array('pregledId'=>$bolnikId));
+	if (!is_array($zapis) || count($zapis) != 1) {
+		return false;
+	}
+	$zapis = $zapis[0];
+	$besedilo = function ($v) {
+		return mb_strtolower(trim(html_entity_decode((string)$v, ENT_QUOTES, 'UTF-8')), 'UTF-8');
+	};
+	$enako = function ($polje) use ($zapis, $besedilo) {
+		$vBazi = $besedilo($zapis[$polje]);
+		return $vBazi !== '' && $vBazi === $besedilo($_POST[$polje] ?? '');
+	};
+	// datum je v obrazcu brez vodilnih ničel (1980-5-3), v bazi pa z njimi
+	$rojenBaza = strtotime((string)$zapis['datRojstva']);
+	$rojenObrazec = strtotime((string)($_POST['datRojstva'] ?? ''));
+	$enakDatum = $rojenBaza !== false && $rojenObrazec !== false && date('Y-m-d', $rojenBaza) === date('Y-m-d', $rojenObrazec);
+	return $enako('ustanova') && $enako('stevMaticna') && (($enako('ime') && $enako('priimek')) || $enakDatum);
 }
 
 Class Apregled {
